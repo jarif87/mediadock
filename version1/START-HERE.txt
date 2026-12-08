@@ -1,0 +1,36 @@
+MEDIADOCK 4.3.0 — QUICK SETUP
+VIDEO · AUDIO · SRT ONLY
+
+FRESH INSTALLATION
+1. Extract this ZIP to a permanent folder.
+2. Open edge://extensions (Edge) or chrome://extensions (Chrome).
+3. Turn on Developer mode and choose Load unpacked.
+4. Select the MediaDock_4.3.0 folder containing manifest.json.
+5. Double-click INSTALL-MEDIADOCK-WINDOWS.bat once.
+6. Wait for the installer to finish, then restart your browser.
+7. Reload MediaDock from the browser Extensions page.
+
+UPDATING AN EXISTING INSTALLATION
+1. Close the browser completely.
+2. Extract the new ZIP.
+3. Replace the files in the existing unpacked extension folder with the contents of MediaDock_4.3.0.
+4. Open the browser Extensions page and click Reload.
+5. Because this release rebuilds the native media helper, run INSTALL-MEDIADOCK-WINDOWS.bat once.
+6. Restart the browser and reload the website tab.
+
+WHAT IT DOES
+- Detects supported video, audio and subtitle sources across ordinary websites.
+- Inspects HLS and DASH manifests.
+- Lists available video/audio formats and subtitle tracks from supported extractors.
+- Saves video as verified MP4, audio as verified MP3 and subtitles as verified SRT.
+- Optionally captures direct browser-started video/audio/subtitle downloads and hands them to the MediaDock engine. If capture fails, the original browser download resumes.
+
+IMPORTANT LIMITS
+MediaDock attempts detection on all ordinary HTTP/HTTPS pages, but cannot guarantee extraction from every website. DRM, server restrictions, authentication, geo blocks, bot checks, unsupported players, blob/MSE buffers and POST-only flows may prevent a download. It does not bypass these restrictions and must show an honest failure reason.
+
+SETTINGS
+- Automatic media capture is enabled by default and applies only to video/audio/subtitle downloads.
+- Browser cookie access is off by default. Enable it only for your own account/session.
+- Choose a save folder in Settings; default is Downloads/MediaDock.
+
+Do not delete or move the extracted MediaDock folder after loading it unpacked.

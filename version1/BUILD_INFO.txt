@@ -1,0 +1,17 @@
+MediaDock 4.3.0
+Build type: Complete source project + browser extension + native helper build/install scripts
+Scope: Video / Audio / SRT only
+
+Static validation performed in the build environment:
+- JavaScript syntax checks: passed
+- Python compilation: passed
+- Automated regression tests: 38 passed
+- Manifest and referenced asset checks: passed
+- ZIP archive integrity: checked after packaging
+
+Not performed in this environment:
+- Live Chrome/Edge installation on Windows
+- Native helper build using Windows PyInstaller
+- Real downloads from YouTube, Vimeo or third-party websites
+
+The Windows installer builds and registers the native helper locally. Successful extraction remains dependent on website access, supported extractor behavior, authorization, DRM and server restrictions. No universal live-compatibility claim is made.

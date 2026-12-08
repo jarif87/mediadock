@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MediaDock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-copy"><strong>MediaDock</strong><span>by NikaOrvion</span></div>
+      </div>
+      <div class="header-actions">
+        <span id="helperStatus" class="helper-status pending">Checking helper</span>
+        <button id="settingsButton" class="icon-button" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="page-card">
+      <div class="eyebrow">CURRENT PAGE</div>
+      <div class="page-row">
+        <div class="page-info"><strong id="pageTitle">Loading current page…</strong><span id="pageUrl"></span></div>
+        <button id="rescanButton" class="secondary-button compact-button">Rescan</button>
+      </div>
+      <div class="page-actions">
+        <button id="analyzeButton" class="primary-button">Refresh qualities</button>
+        <button id="openPageButton" class="secondary-button">Open page</button>
+      </div>
+      <div class="location-row">
+        <div class="location-copy">
+          <span class="location-label">SAVE LOCATION</span>
+          <strong id="outputDirectory">Downloads / MediaDock</strong>
+        </div>
+        <button id="changeFolderButton" class="text-button">Change</button>
+      </div>
+      <div id="analysisMessage" class="message" role="status" aria-live="polite"></div>
+      <div id="setupHint" class="setup-hint hidden">One-time setup required. Extract MediaDock and double-click <strong>INSTALL-MEDIADOCK-WINDOWS.bat</strong>. Restart your browser when it finishes.</div>
+    </section>
+
+    <nav class="tabs" aria-label="Media types">
+      <button class="tab active" data-tab="video">Video <span id="videoCount">0</span></button>
+      <button class="tab" data-tab="audio">Audio <span id="audioCount">0</span></button>
+      <button class="tab" data-tab="subtitles">Subtitles <span id="subtitleCount">0</span></button>
+    </nav>
+
+    <section id="videoPanel" class="panel active">
+      <div class="section-heading"><div><strong>Video quality</strong><span id="videoSummary">Available resolutions will appear here.</span></div></div>
+      <div id="videoFormats" class="format-area"></div>
+      <div id="videoDirectSection" class="inline-direct hidden"><div class="section-heading"><div><strong>Direct video files</strong><span>Video files detected on this page</span></div></div><div id="videoDirectItems" class="direct-list"></div></div>
+    </section>
+
+    <section id="audioPanel" class="panel">
+      <div class="section-heading"><div><strong>Audio quality</strong><span id="audioSummary">Choose an audio quality to save as MP3.</span></div></div>
+      <div id="audioFormats" class="format-area"></div>
+      <div id="audioDirectSection" class="inline-direct hidden"><div class="section-heading"><div><strong>Direct audio files</strong><span>Audio files detected on this page</span></div></div><div id="audioDirectItems" class="direct-list"></div></div>
+    </section>
+
+    <section id="subtitlesPanel" class="panel">
+      <div class="section-heading"><div><strong>Subtitle languages</strong><span id="subtitleSummary">Available subtitle languages will appear here.</span></div></div>
+      <div id="subtitleFormats" class="format-area"></div>
+      <div id="subtitleDirectSection" class="inline-direct hidden"><div class="section-heading"><div><strong>Direct subtitle files</strong><span>Subtitle files detected on this page</span></div></div><div id="subtitleDirectItems" class="direct-list"></div></div>
+    </section>
+
+
+    <section id="streamSection" class="direct-section hidden">
+      <details class="collapsible-section">
+        <summary><span><strong>Streaming sources</strong><small>HLS and DASH manifests detected on this page</small></span><span class="collapse-chevron">⌄</span></summary>
+        <div id="manifestItems" class="direct-list"></div>
+      </details>
+    </section>
+
+    <section class="jobs-section">
+      <div class="section-heading"><div><strong>Downloads</strong><span>Progress and confirmed saved files.</span></div><button id="diagnosticsButton" class="text-button">Diagnostics</button></div>
+      <div id="jobsList" class="jobs-list"><div class="empty-state">No downloads started.</div></div>
+    </section>
+
+    <footer class="footer"><span>Protected content cannot be downloaded.</span></footer>
+  </main>
+  <div id="previewOverlay" class="preview-overlay hidden" role="dialog" aria-modal="true" aria-label="Media preview">
+    <div class="preview-window">
+      <div class="preview-header"><strong id="previewTitle">Media preview</strong><button id="closePreview" class="icon-button" aria-label="Close preview">×</button></div>
+      <video id="previewVideo" controls playsinline></video>
+      <audio id="previewAudio" controls></audio>
+      <div id="previewError" class="message"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+  <p style="text-align:center"><a href="manager.html" target="_blank">Open Download Manager</a></p>
+</body>
+</html>
