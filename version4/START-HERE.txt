@@ -1,0 +1,21 @@
+MEDIADOCK 1.0.1 — QUICK SETUP / UPDATE
+
+1. Extract this ZIP to a permanent folder.
+2. Open edge://extensions or chrome://extensions.
+3. Enable Developer mode.
+4. Remove the old unpacked MediaDock 1.0.0 extension if it is still loaded.
+5. Click Load unpacked and select the MediaDock_1.0.1 folder containing manifest.json. The extension ID stays the same.
+6. Close Edge/Chrome completely.
+7. Run INSTALL-MEDIADOCK-WINDOWS.bat as Administrator once. It rebuilds and updates the native helper with the HLS segment compatibility fix.
+8. Restart the browser. MediaDock should show Connected.
+9. Start playback on a permitted media page and use Refresh qualities.
+
+FIX IN THIS RELEASE
+- FFmpeg HLS downloads now accept custom/extensionless segment names.
+- HLS nested requests are restricted to network protocols; local file access is excluded.
+- Referer, Origin, User-Agent and optional browser-cookie handling are retained.
+
+LIMITS
+- This improves broad compatibility but cannot guarantee every website.
+- DRM, unauthorized/private content, expired URLs and site access controls are not bypassed.
+- Do not share browser cookies or session tokens.

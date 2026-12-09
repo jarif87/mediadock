@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "MediaDock",
+  "version": "1.0.1",
+  "description": "MediaDock by NikaOrvion detects supported video, audio and subtitle streams across websites and saves verified MP4, MP3 and SRT outputs.",
+  "minimum_chrome_version": "119",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2j3ujH0AL/ZLMpUpfWGB5JICvBt8bZIedEOwoQlq+UB7QKKrKhKBWwfIDwbS4HTSNcz66OTRxHv1ZJCap+sxxOBTgVBMtNujHQA4nz089xfs9QQSSDNl50gXjDLhejxm/sMEUi99ww6Z51AihUvEB7MLtrDl9OEkqnp3AfJ4TRbIM0zyXtrM66QToE1tLdFQHUa3bYRZnSkNClyHEXWRiQZvoEYo3iVcIzjL4/R9vUJ5VwwXxVPCTJd9LKrV0zO1EReW5s85pgpRjeIL3n3eb04jKKXRJ4od0jGFp8SOj6Bw7qA6HtSAq+KPZ3wAvTif2KzCkbZGjjEyQeLQMhLJAQIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "webRequest",
+    "contextMenus",
+    "downloads"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["page-bridge.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MediaDock by NikaOrvion",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; media-src 'self' https: blob:"
+  }
+}

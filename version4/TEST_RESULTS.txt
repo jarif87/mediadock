@@ -1,0 +1,18 @@
+MediaDock 1.0.1 — HLS compatibility update
+
+Automated validation completed in the build environment:
+- Python unit tests: 64 passed.
+- JavaScript syntax checks: passed for all extension JS files.
+- Python compilation: passed.
+- Manifest JSON, version, extension key and referenced assets: passed.
+- HLS FFmpeg argument regression: passed; non-standard segment extensions are allowed and local file protocol is excluded.
+- Full `run_manifest_fallback_download` local HTTP HLS regression using a custom `.chunk` segment filename: passed with FFmpeg 7.1.5; ffprobe verified the MP4 video stream.
+- ZIP integrity: verified after packaging.
+
+The stale native-host EXE is not bundled. The Windows installer rebuilds it from the included updated native-host/host.py source on the user's PC.
+
+Not performed:
+- Live testing on the user's Windows Edge/Chrome installation.
+- Live third-party website download testing.
+
+Compatibility note: this fixes the HLS segment-extension failure shown in the supplied screenshot. It does not guarantee every website. DRM and site access controls are not bypassed.

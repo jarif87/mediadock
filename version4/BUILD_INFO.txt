@@ -1,0 +1,19 @@
+MediaDock 1.0.1
+Build type: Corrective Chromium extension source + Windows native-helper build/install scripts
+Scope: Video / Audio / SRT only
+
+Primary fix:
+- HLS fallback downloads now tell FFmpeg to accept non-standard and extensionless segment names.
+- FFmpeg is restricted to network protocols for HLS inputs; local file protocol is excluded.
+- Original Referer, Origin, User-Agent and optional browser-cookie handling are retained.
+
+Validation snapshot:
+- Python unit tests and JavaScript syntax checks are run before packaging.
+- A local HTTP HLS regression test with a custom .chunk segment extension passed using FFmpeg 7.1.5 and ffprobe.
+- Local HTTP direct-media and HLS/DASH parser checks are included in RELEASE_VALIDATION.md.
+
+Live third-party websites must still be tested in the user's browser. Compatibility is broad, not universal; DRM and website access controls are not bypassed.
+
+Windows installer note:
+- INSTALL-MEDIADOCK-WINDOWS.bat rebuilds the native host from native-host/host.py on the user's Windows computer.
+- Re-run it once when upgrading from 1.0.0 so the installed native helper receives this HLS fix.
