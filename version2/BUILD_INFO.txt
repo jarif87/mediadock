@@ -1,0 +1,21 @@
+MediaDock 1.0.0
+Build type: Corrective source project + Chromium extension + Windows native-helper build/install scripts
+Scope: Video / Audio / SRT only
+
+Version policy: Keep manifest version 1.0.0. No version bump in this corrective package.
+
+Static validation is recorded in RELEASE_VALIDATION.md. Live Chrome/Edge installation and real third-party website tests must still be performed on the target Windows computer. No universal live-compatibility claim is made without those tests.
+
+Validation snapshot:
+- 50 Python unit tests passed.
+- JavaScript syntax and Python compilation passed.
+- Local HTTP direct video/audio conversion smoke tests passed with ffprobe verification.
+- Local HTTP WebVTT-to-SRT smoke test passed.
+- Live Chrome/Edge and third-party website tests are still required.
+
+Corrective follow-up:
+- Removed false extensionless MP4 guesses.
+- Preserved byte-range direct MP4 candidates.
+- Added bounded player-config / JSON manifest URL discovery.
+- Removed redundant manager.html.
+- Stabilized native helper install path; BAT is not required for routine use.

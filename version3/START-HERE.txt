@@ -1,0 +1,23 @@
+MEDIADOCK 1.0.0 — QUICK SETUP
+
+1. Extract this ZIP to a permanent folder.
+2. Open edge://extensions or chrome://extensions.
+3. Enable Developer mode.
+4. Click Load unpacked.
+5. Select the MediaDock_1.0.0 folder containing manifest.json.
+6. Close the browser, then run INSTALL-MEDIADOCK-WINDOWS.bat and wait for completion. If you are updating from an older MediaDock build, rerun it once to rebuild the native helper from this updated source.
+7. Restart the browser, then reload the extension. Do not run the BAT every time; it is only for first-time setup or repairing/updating the local helper.
+8. Open a video page and let playback begin before opening MediaDock.
+9. Use Refresh qualities. If a player exposes an HLS/DASH manifest, inspect that manifest first.
+10. For signed-in sites, enable Browser Cookie Access in Settings only for your own browser profile.
+
+Downloads and progress are shown inside the MediaDock popup. There is no separate manager.html page.
+A direct file fallback is a standalone media URL, not a list of streaming resolutions.
+
+The extension version intentionally remains 1.0.0.
+
+IMPORTANT
+- This build uses a broad universal detection pipeline, generic extractor fallback and native HLS/DASH parsing, but cannot guarantee every website.
+- DRM-protected, restricted, expired, POST-only, or browser-buffer-only streams may not be extractable.
+- Do not share browser cookies or session tokens.
+- If detection fails, open Diagnostics and copy the redacted diagnostics. Include the public page URL when reporting the issue.

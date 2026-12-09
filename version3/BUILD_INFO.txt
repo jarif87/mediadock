@@ -1,0 +1,37 @@
+MediaDock 1.0.0
+Build type: Corrective source project + Chromium extension + Windows native-helper build/install scripts
+Scope: Video / Audio / SRT only
+
+Version policy: Keep manifest version 1.0.0. No version bump in this corrective package.
+
+Static validation is recorded in RELEASE_VALIDATION.md. Live Chrome/Edge installation and real third-party website tests must still be performed on the target Windows computer. No universal live-compatibility claim is made without those tests.
+
+Validation snapshot:
+- 63 Python unit tests passed.
+- JavaScript syntax and Python compilation passed.
+- Local HTTP direct video/audio conversion smoke tests passed with ffprobe verification.
+- Local HTTP WebVTT-to-SRT smoke test passed.
+- Live Chrome/Edge and third-party website tests are still required.
+
+Corrective follow-up:
+- Removed false extensionless MP4 guesses.
+- Preserved byte-range direct MP4 candidates.
+- Added bounded player-config / JSON manifest URL discovery.
+- Removed redundant manager.html.
+- Stabilized native helper install path; BAT is not required for routine use.
+
+Latest corrective changes (2026-12-09):
+- Fetch observer now explicitly handles rejected fetch promises without replacing the original promise returned to the page.
+- Resolution cards use distinct resolution-specific accent colors; audio and uncommon quality groups use a fallback palette.
+- Node smoke test passed: rejected fetch promise identity is preserved and the observer does not create an unhandled rejection.
+
+Universal compatibility note: broad detection and extraction attempts are implemented, but live compatibility across all public websites is not guaranteed; DRM and site access controls are not bypassed.
+
+Universal extraction improvements (2026-12-09):
+- Dedicated yt-dlp extraction now falls back to the generic extractor for recognition failures only.
+- Accessible HLS master/media playlists can be parsed for resolution variants and external audio tracks, then downloaded through FFmpeg.
+- Accessible DASH MPD files can be parsed for video/audio representations and mapped through FFmpeg.
+- DRM indicators such as DASH ContentProtection and HLS SAMPLE-AES/non-identity key formats are blocked.
+- Extensionless manifest bodies, relative API manifest URLs, iframe Referer context and refreshed signed URLs are handled.
+- Synthetic local HTTP HLS and DASH download smoke tests passed with ffprobe verification.
+- Live third-party website testing is still required; no universal success guarantee is made.

@@ -1,0 +1,28 @@
+MediaDock 1.0.0 corrective build
+Version intentionally remains 1.0.0.
+
+Validation performed in the build environment:
+- 63 Python unit tests passed.
+- JavaScript syntax checks passed for all extension JS files.
+- Python compilation passed.
+- Manifest, script/icon references and extension ID/native-host ID match passed.
+- Local HTTP direct video -> MP4 smoke test passed; ffprobe verified video/audio streams.
+- Local HTTP direct audio -> MP3 smoke test passed; ffprobe verified audio stream.
+- Local HTTP WebVTT -> SRT smoke test passed; SRT cue/timing validation passed.
+
+Not performed:
+- Live Chrome/Edge installation on the user's Windows computer.
+- Live testing against third-party websites.
+- Live yt-dlp website extraction tests.
+
+Compatibility note:
+No extension can guarantee extraction from every website. DRM, restricted access,
+POST-only requests, expired URLs, unsupported players and browser-managed MSE/blob
+buffers may remain unavailable. MediaDock does not bypass DRM or access controls.
+
+Additional checks for the 2026-12-09 corrective update:
+- Fetch observer smoke test passed: the exact original rejected Promise is returned and no unhandled rejection is emitted by the observer.
+- Resolution-specific quality-card accent mapping and CSS checks passed.
+- Generic extractor fallback and HLS/DASH manifest parser tests passed.
+- Local HTTP HLS and DASH fallback download smoke tests passed with ffprobe verification.
+- Relative API manifest URL resolution, iframe Referer propagation and signed URL refresh checks passed.
