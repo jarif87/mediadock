@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MediaDock Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="settings">
+    <header class="settings-header">
+      <div><h1>MediaDock Settings</h1><p>by NikaOrvion</p></div>
+    </header>
+
+    <section class="card" id="download-location">
+      <div class="section-kicker">MEDIA OUTPUT</div>
+      <h2>Download location</h2>
+      <p>Choose where MediaDock saves verified video, MP3 audio and SRT subtitle outputs. Your selection is used for future media downloads.</p>
+      <div class="folder-picker">
+        <div class="folder-path-wrap">
+          <span class="field-caption">CURRENT FOLDER</span>
+          <strong id="outputDirectory">Downloads / MediaDock (default)</strong>
+        </div>
+        <button id="chooseFolderButton" class="primary-button">Choose folder</button>
+      </div>
+      <div class="folder-actions">
+        <button id="resetFolderButton" class="secondary-button">Use default folder</button>
+        <span id="folderStatus" role="status"></span>
+      </div>
+    </section>
+
+
+    <section class="card" id="media-capture">
+      <div class="section-kicker">BROWSER INTEGRATION</div>
+      <h2>Automatic media capture</h2>
+      <p>When a website starts a direct video, audio or subtitle file download, MediaDock can pause that browser transfer and hand the media URL to its own engine. If the helper cannot access the same media, the original browser download resumes.</p>
+      <label class="toggle"><input id="routeMediaDownloads" type="checkbox"><span>Capture supported video, audio and subtitle downloads</span></label>
+      <div class="warning">This is media-only capture. It does not replace the browser's global download manager and cannot take over every blob, POST-based, browser-internal or restricted request.</div>
+    </section>
+
+    <section class="card">
+      <div class="section-kicker">OPTIONAL ACCESS</div>
+      <h2>Browser cookie access</h2>
+      <p>Some sites, including private Vimeo videos, may require your signed-in session. Cookie access stays disabled until you opt in. Choose the profile for the browser where you are actually signed in.</p>
+      <label class="toggle"><input id="useCookies" type="checkbox"><span>Allow the local helper to read browser cookies</span></label>
+      <label class="field">Browser profile<select id="browserForCookies"><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="brave">Brave</option><option value="vivaldi">Vivaldi</option><option value="opera">Opera</option><option value="chromium">Chromium</option></select></label>
+      <small id="browserProfileHint" class="field-hint">Choose the browser profile where you are signed in.</small>
+      <div class="warning">Cookie access is optional and local. MediaDock does not upload cookies. Close the selected browser if its cookie database is locked.</div>
+    </section>
+
+    <section class="card">
+      <div class="section-kicker">DOWNLOAD ENGINE</div>
+      <h2>MediaDock helper</h2>
+      <p>MediaDock uses its local helper for supported video, audio and subtitle extraction. Video is saved as MP4, audio as MP3 and subtitles as SRT. If the helper is missing, run <strong>INSTALL-MEDIADOCK-WINDOWS.bat</strong> from the extracted project folder.</p>
+      <a href="README.md" target="_blank">Setup details and troubleshooting</a>
+    </section>
+
+    <div id="saveStatus" role="status"></div>
+    <button id="saveButton" class="primary-button save-button">Save settings</button>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>
